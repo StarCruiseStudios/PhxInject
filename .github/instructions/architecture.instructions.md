@@ -63,7 +63,6 @@ PhxInject consists of three primary components:
 
 **Attributes** for marking specifications and dependencies:
 - `[Specification]` - Marks a class/interface as a dependency specification
-- `[SpecificationInterfaceType]` - Marks an interface for implementation generation
 - `[Factory]` - Marks a method as a factory for creating instances
 - `[Builder]` - Marks a method as a builder for configuring instances
 - `[Injector]` - Marks a method parameter as requiring injector reference
