@@ -2,6 +2,11 @@
 
 This repository uses AI code agents and GitHub Copilot to assist with development tasks.
 
+## Memory
+
+The folder `.memory` has notes on what cannot be seen in the code or the docs. Read [tests.md](.memory/tests.md) before you run or fix
+tests, or change the pipeline in `warpgate.fhd`. Correct a note in the same commit if your change makes it wrong.
+
 ## GitHub Copilot Instructions
 
 **Start here**: [GitHub Copilot Instructions](.github/copilot-instructions.md)

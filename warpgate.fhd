@@ -1,0 +1,25 @@
+// The pipeline for WarpGate that builds PhxInject and runs its tests, on Windows. It publishes nothing.
+//
+// The tests are for .NET 9 but run on a newer one if only that is installed, which is what DOTNET_ROLL_FORWARD allows.
+// The configuration is Debug because the legacy generator takes Phx.Inject.Legacy from NuGet in Release, where it does not exist.
+//
+// No push starts it yet, because tests of the unfinished generator fail. See .memory/tests.md. Once they pass, add
+// triggers = [{ type = "push", branch = "main" }]
+
+serverPipelines = [
+    {
+        id = "phx-inject"
+        name = "PhxInject"
+        description = "Builds and tests the libraries and the source generators. Only starts by hand, because tests of the generator still fail"
+        group = "Phx"
+        steps = [
+            { id = "build", name = "Build", command = ["dotnet", "build", "Phx.Inject.sln", "--configuration", "Debug"] },
+            {
+                id = "test"
+                name = "Test"
+                environment = { DOTNET_ROLL_FORWARD = "Major" }
+                command = ["dotnet", "test", "Phx.Inject.sln", "--configuration", "Debug", "--no-build"]
+            }
+        ]
+    }
+]
